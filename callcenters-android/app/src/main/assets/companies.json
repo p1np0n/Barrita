@@ -10,19 +10,30 @@
     "phones": [
       {
         "label": "Fonobank Personas",
-        "number": "600 637 37 37"
+        "number": "600 637 37 37",
+        "from": "todos"
       },
       {
         "label": "Desde celular",
-        "number": "+56 2 2637 3737"
+        "number": "+56 2 2637 3737",
+        "from": "celular"
       },
       {
         "label": "Fonobank Empresas",
-        "number": "600 637 38 38"
+        "number": "600 637 38 38",
+        "from": "todos"
       },
       {
         "label": "Emergencias bancarias",
-        "number": "1212"
+        "number": "1212",
+        "from": "todos"
+      }
+    ],
+    "channels": [
+      {
+        "type": "app",
+        "label": "App Mi Banco / Banco en Línea (bloqueo de tarjeta ON/OFF)",
+        "url": "https://www.bancochile.cl"
       }
     ]
   },
@@ -33,23 +44,44 @@
     "type": "privada",
     "website": "www.bci.cl",
     "hours": "24 hs",
-    "notes": "Dato de fuente oficial (dic 2026).",
+    "notes": "Dato de fuente oficial (dic 2026). BCI también aparece con 56 22 692 9000 en una lista de la CMF.",
     "phones": [
       {
         "label": "Bci Directo",
-        "number": "600 692 8000"
+        "number": "600 692 8000",
+        "from": "todos"
       },
       {
         "label": "Desde celular",
-        "number": "+56 2 2692 8000"
+        "number": "+56 2 2692 8000",
+        "from": "celular"
       },
       {
         "label": "Emergencias bancarias",
-        "number": "1212"
+        "number": "1212",
+        "from": "todos"
       },
       {
         "label": "Bloqueo tarjeta de crédito (confirmar)",
-        "number": "600 682 8000"
+        "number": "600 682 8000",
+        "from": "todos"
+      }
+    ],
+    "channels": [
+      {
+        "type": "social",
+        "label": "Facebook oficial",
+        "url": "https://www.facebook.com/BancoBci"
+      },
+      {
+        "type": "app",
+        "label": "App Bci (bloqueo preventivo)",
+        "url": "https://www.bci.cl"
+      },
+      {
+        "type": "web",
+        "label": "Servicio al cliente",
+        "url": "https://www.bci.cl/preferencial/servicio-al-cliente"
       }
     ]
   },
@@ -81,15 +113,18 @@
     "phones": [
       {
         "label": "Desde Chile",
-        "number": "600 686 0888"
+        "number": "600 686 0888",
+        "from": "todos"
       },
       {
         "label": "Desde celulares",
-        "number": "*4828"
+        "number": "*4828",
+        "from": "celular"
       },
       {
         "label": "Desde el extranjero",
-        "number": "+56 2 2686 0888"
+        "number": "+56 2 2686 0888",
+        "from": "extranjero"
       }
     ]
   },
@@ -103,11 +138,18 @@
     "phones": [
       {
         "label": "Atención (confirmar)",
-        "number": "600 320 3000"
+        "number": "600 320 3000",
+        "from": "fijo"
       },
       {
         "label": "Desde celular o extranjero",
-        "number": "+56 2 2320 3000"
+        "number": "+56 2 2320 3000",
+        "from": "celular"
+      },
+      {
+        "label": "Desde el extranjero (otra fuente, confirmar)",
+        "number": "+56 2 2320 3030",
+        "from": "extranjero"
       }
     ]
   },
@@ -121,11 +163,24 @@
     "phones": [
       {
         "label": "Atención en Chile",
-        "number": "600 200 7000"
+        "number": "600 200 7000",
+        "from": "todos"
       },
       {
-        "label": "Desde el extranjero",
-        "number": "+56 2 2670 4819"
+        "label": "Emergencias desde el extranjero",
+        "number": "+56 2 2670 4819",
+        "from": "extranjero"
+      },
+      {
+        "label": "Atención general desde el extranjero (fuente secundaria, confirmar)",
+        "number": "+56 2 2670 7000",
+        "from": "extranjero"
+      }
+    ],
+    "whatsapps": [
+      {
+        "number": "56958942219",
+        "label": "Claves y emergencias (según nota de prensa 24horas)"
       }
     ]
   },
@@ -140,19 +195,36 @@
     "phones": [
       {
         "label": "Consultas (fijo u otro operador)",
-        "number": "600 3600 103"
+        "number": "600 3600 103",
+        "from": "fijo"
       },
       {
         "label": "Consultas (desde celular Entel)",
-        "number": "103"
+        "number": "103",
+        "from": "celular"
       },
       {
         "label": "Soporte técnico móvil (cualquier operador)",
-        "number": "600 3700 104"
+        "number": "600 3700 104",
+        "from": "todos"
       },
       {
         "label": "Soporte técnico (desde celular Entel)",
-        "number": "104"
+        "number": "104",
+        "from": "celular"
+      }
+    ],
+    "whatsapps": [
+      {
+        "number": "56934072243",
+        "label": "Atención 24 hs (sitio de terceros: confirmar)"
+      }
+    ],
+    "channels": [
+      {
+        "type": "web",
+        "label": "Centro de ayuda",
+        "url": "https://ayuda.entel.cl"
       }
     ]
   },
@@ -167,15 +239,18 @@
     "phones": [
       {
         "label": "Desde fijo u otro operador",
-        "number": "800 171 171"
+        "number": "800 171 171",
+        "from": "fijo"
       },
       {
         "label": "Desde celular Claro",
-        "number": "103"
+        "number": "103",
+        "from": "celular"
       },
       {
         "label": "Reclamos desde celular Claro (confirmar)",
-        "number": "105"
+        "number": "105",
+        "from": "celular"
       }
     ]
   },
@@ -191,6 +266,13 @@
         "label": "Atención",
         "number": "800 700 100"
       }
+    ],
+    "channels": [
+      {
+        "type": "video",
+        "label": "Teleatención por videollamada (Google Meet)",
+        "url": "https://www.sernac.cl/teleatencion"
+      }
     ]
   },
   {
@@ -199,11 +281,18 @@
     "category": "Salud",
     "type": "publica",
     "website": "www.fonasa.cl",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Fonasa avisa por WhatsApp solo sobre la lista de espera GES (no atiende consultas por ahí): ante la duda, llamar al 600 360 3000.",
     "phones": [
       {
         "label": "Call center",
         "number": "600 360 3000"
+      }
+    ],
+    "channels": [
+      {
+        "type": "form",
+        "label": "OIRS: consultas, reclamos y sugerencias",
+        "url": "https://www.chileatiende.gob.cl/fichas/9795"
       }
     ]
   },
@@ -232,11 +321,25 @@
     "phones": [
       {
         "label": "Call center",
-        "number": "101"
+        "number": "101",
+        "from": "todos"
       },
       {
         "label": "Desde el extranjero",
-        "number": "+56 2 2965 4000"
+        "number": "+56 2 2965 4000",
+        "from": "extranjero"
+      }
+    ],
+    "channels": [
+      {
+        "type": "video",
+        "label": "Videoatención",
+        "url": "https://www.chileatiende.gob.cl"
+      },
+      {
+        "type": "web",
+        "label": "Oficinas y módulos de atención",
+        "url": "https://www.chileatiende.gob.cl/oficinas"
       }
     ]
   },
@@ -251,6 +354,18 @@
       {
         "label": "Orientación",
         "number": "2 3252 5575"
+      }
+    ],
+    "channels": [
+      {
+        "type": "form",
+        "label": "Orientación y reclamos",
+        "url": "https://www.sii.cl/contactenos/orientacion_reclamos.htm"
+      },
+      {
+        "type": "web",
+        "label": "Mesa de ayuda",
+        "url": "https://www.sii.cl/ayudas/asistencia/3042-mesa_ayuda-3044.html"
       }
     ]
   },
@@ -270,6 +385,18 @@
       {
         "label": "Número alternativo en otras fichas",
         "number": "600 4000 4454"
+      }
+    ],
+    "channels": [
+      {
+        "type": "web",
+        "label": "Centro de ayuda",
+        "url": "https://ayuda.tgr.cl"
+      },
+      {
+        "type": "form",
+        "label": "Contacto",
+        "url": "https://www.tgr.cl/contacto"
       }
     ]
   },
@@ -303,6 +430,13 @@
       {
         "label": "Centro de llamadas",
         "number": "600 006 1013"
+      }
+    ],
+    "channels": [
+      {
+        "type": "video",
+        "label": "Videollamada con analistas (Lun–Jue 14:30–17:30, Vie 14:30–16:30)",
+        "url": "https://www.spensiones.cl"
       }
     ]
   },
@@ -340,7 +474,6 @@
     "id": "sec",
     "name": "SEC (Superintendencia de Electricidad y Combustibles)",
     "category": "Organismos",
-    "whatsapp": "56990000236",
     "website": "www.sec.cl",
     "hours": "Lun a Vie 8:30–18:30",
     "notes": "Dato de ChileAtiende (dic 2026). Un artículo de jul 2026 menciona 600 0231 360: confirmar en sec.cl. Para cortes de luz, reclamar primero a la empresa.",
@@ -348,13 +481,29 @@
     "phones": [
       {
         "label": "Call center",
-        "number": "600 6000 732"
+        "number": "600 6000 732",
+        "from": "fijo"
       },
       {
         "label": "Desde celular",
-        "number": "2 2712 7000"
+        "number": "2 2712 7000",
+        "from": "celular"
       }
-    ]
+    ],
+    "whatsapps": [
+      {
+        "number": "56990000236",
+        "label": "Reclamos, denuncias y consultas (canal institucional)"
+      }
+    ],
+    "channels": [
+      {
+        "type": "web",
+        "label": "Plataforma de atención ciudadana (con ClaveÚnica)",
+        "url": "https://www.sec.cl"
+      }
+    ],
+    "email": "contacto@sec.cl"
   },
   {
     "id": "subtel",
@@ -372,6 +521,13 @@
         "label": "Consultas y reclamos",
         "number": "101"
       }
+    ],
+    "channels": [
+      {
+        "type": "form",
+        "label": "OIRS: consultas, reclamos y sugerencias",
+        "url": "https://www.chileatiende.gob.cl/fichas/3874"
+      }
     ]
   },
   {
@@ -385,6 +541,13 @@
       {
         "label": "Atención",
         "number": "600 587 1000"
+      }
+    ],
+    "channels": [
+      {
+        "type": "web",
+        "label": "Canales de atención",
+        "url": "https://www.chileatiende.gob.cl/fichas/86999"
       }
     ]
   },
@@ -400,6 +563,13 @@
       {
         "label": "Fono violencia contra la mujer",
         "number": "1455"
+      }
+    ],
+    "channels": [
+      {
+        "type": "chat",
+        "label": "Chat web 24 hs",
+        "url": "https://www.sernameg.gob.cl"
       }
     ]
   },

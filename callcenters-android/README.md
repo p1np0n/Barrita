@@ -14,8 +14,18 @@ App Android (Kotlin + Jetpack Compose) con datos de contacto de call centers de 
 Incluye 29 contactos de Chile (7 empresas privadas y 22 organismos públicos: emergencias, salud, trámites, bancos) cargados en dic 2026,
 marcados como `publica` o `privada` en el campo `type`. Cada uno indica en `notes` si el dato es oficial o
 de fuente secundaria: verificalos con los sitios oficiales y agregá/corregí lo que haga falta. Campos: `id`, `name`, `category`, `type`, `phones` (lista de `{label, number}`: uno o más call centers),
-`whatsapp` (con código de país, ej. `5491122334455`), `email`, `website`, `hours`, `notes`.
+`email`, `website`, `hours`, `notes`, y:
 
 ## Próximos pasos posibles
 Backend (Supabase/Firebase) para actualizar datos sin publicar la app, reportar números
 incorrectos, historial de llamadas, modo oscuro propio, íconos/logos por empresa.
+
+### Estructura de contacto
+- `phones`: `{label, number, from}` con `from` = `fijo` | `celular` | `extranjero` | `todos`.
+- `whatsapps`: `{number, label, kind, bot}` con `kind` = `business` | `personal` | `desconocido` y
+  `bot` = `true` (asistente virtual) | `false` (persona) | omitido (sin confirmar). El número va con
+  código de país y sin `+` (ej. `56912345678`) para armar el link `wa.me`.
+- `channels`: `{type, label, url}` con `type` = `web` | `chat` | `app` | `social` | `video` | `form`.
+
+Hoy el tipo de cuenta y bot/persona de los WhatsApp figuran como *sin confirmar*: solo se puede saber
+escribiéndoles (una cuenta Business suele mostrar insignia de verificación y descripción del negocio).

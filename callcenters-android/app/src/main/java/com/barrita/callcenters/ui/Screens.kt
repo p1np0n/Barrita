@@ -21,6 +21,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import com.barrita.callcenters.R
+import com.barrita.callcenters.data.Channel
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -198,7 +201,7 @@ private fun DetailScreen(
                     ctx.share(buildString {
                         appendLine(company.name)
                         company.phones.forEach { appendLine("${it.label}: ${it.number}") }
-                        company.whatsapp?.let { appendLine("WhatsApp: $it") }
+                        company.whatsapps.forEach { appendLine("WhatsApp ${it.label}: +${it.number}") }
                         company.email?.let { appendLine("Email: $it") }
                         company.website?.let { appendLine(it) }
                     })
@@ -228,11 +231,30 @@ private fun DetailScreen(
                         Spacer(Modifier.height(8.dp))
                     }
                 }
-                company.hours?.let { item { ContactRow(Icons.Default.Schedule, "Horario", it, null) } }
-                items(company.phones) { p -> ContactRow(Icons.Default.Call, p.number, p.label) { ctx.dial(p.number) } }
-                company.whatsapp?.let { item { ContactRow(Icons.Default.Chat, it, "WhatsApp") { ctx.openWhatsApp(it) } } }
-                company.email?.let { item { ContactRow(Icons.Default.Email, it, "Email") { ctx.sendEmail(it) } } }
-                company.website?.let { item { ContactRow(Icons.Default.Language, it, "Sitio web") { ctx.openWeb(it) } } }
+                company.hours?.let { item { ContactRow(Icons.Default.Schedule, "Horario", it, onClick = null) } }
+                item { SectionTitle("Teléfonos (${company.phones.size})") }
+                items(company.phones) { p ->
+                    ContactRow(Icons.Default.Call, p.number, "${p.label} · ${fromLabel(p.from)}") { ctx.dial(p.number) }
+                }
+                if (company.whatsapps.isNotEmpty()) {
+                    item { SectionTitle("WhatsApp") }
+                    items(company.whatsapps) { w ->
+                        ContactRow(
+                            icon = null, whatsapp = true,
+                            title = "+${w.number}", subtitle = w.label,
+                            extra = "${waKind(w.kind)} · ${waBot(w.bot)}",
+                        ) { ctx.openWhatsApp(w.number) }
+                    }
+                }
+                val hasOther = company.website != null || company.email != null || company.channels.isNotEmpty()
+                if (hasOther) {
+                    item { SectionTitle("Otros canales de contacto") }
+                    company.website?.let { item { ContactRow(Icons.Default.Language, it, "Sitio web") { ctx.openWeb(it) } } }
+                    company.email?.let { item { ContactRow(Icons.Default.Email, it, "Email") { ctx.sendEmail(it) } } }
+                    items(company.channels) { ch ->
+                        ContactRow(channelIcon(ch.type), ch.label, channelName(ch.type)) { ctx.openWeb(ch.url) }
+                    }
+                }
                 company.notes?.let {
                     item {
                         Row(
@@ -251,7 +273,59 @@ private fun DetailScreen(
 }
 
 @Composable
-private fun ContactRow(icon: ImageVector, title: String, subtitle: String, onClick: (() -> Unit)?) {
+private fun SectionTitle(text: String) {
+    Text(
+        text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 10.dp, start = 4.dp),
+    )
+}
+
+private fun fromLabel(from: String) = when (from) {
+    "fijo" -> "Desde teléfono fijo"
+    "celular" -> "Desde celular"
+    "extranjero" -> "Desde el extranjero"
+    else -> "Fijo y celular"
+}
+
+private fun waKind(kind: String) = when (kind) {
+    "business" -> "WhatsApp Business"
+    "personal" -> "Número normal"
+    else -> "Tipo de cuenta sin confirmar"
+}
+
+private fun waBot(bot: Boolean?) = when (bot) {
+    true -> "Bot / asistente virtual"
+    false -> "Atiende una persona"
+    null -> "Bot o persona: sin confirmar"
+}
+
+private fun channelIcon(type: String): ImageVector = when (type) {
+    "chat" -> Icons.Default.Chat
+    "app" -> Icons.Default.PhoneAndroid
+    "social" -> Icons.Default.Public
+    "video" -> Icons.Default.Videocam
+    "form" -> Icons.Default.Description
+    else -> Icons.Default.Language
+}
+
+private fun channelName(type: String) = when (type) {
+    "chat" -> "Chat"
+    "app" -> "App"
+    "social" -> "Red social"
+    "video" -> "Videoatención"
+    "form" -> "Formulario"
+    else -> "Sitio web"
+}
+
+@Composable
+private fun ContactRow(
+    icon: ImageVector?,
+    title: String,
+    subtitle: String,
+    extra: String? = null,
+    whatsapp: Boolean = false,
+    onClick: (() -> Unit)?,
+) {
     val shape = RoundedCornerShape(16.dp)
     Card(
         shape = shape,
@@ -260,17 +334,22 @@ private fun ContactRow(icon: ImageVector, title: String, subtitle: String, onCli
         modifier = Modifier.fillMaxWidth().clip(shape).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, null, tint = MaterialTheme.colorScheme.onPrimaryContainer) }
+            if (whatsapp) {
+                Icon(painterResource(R.drawable.ic_whatsapp), "WhatsApp", tint = Color.Unspecified, modifier = Modifier.size(40.dp))
+            } else {
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) { if (icon != null) Icon(icon, null, tint = MaterialTheme.colorScheme.onPrimaryContainer) }
+            }
             Spacer(Modifier.width(14.dp))
             Column {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                extra?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
     }
 }
-
-private fun typeLabel(type: String) = if (type == "publica") "Pública" else "Privada"

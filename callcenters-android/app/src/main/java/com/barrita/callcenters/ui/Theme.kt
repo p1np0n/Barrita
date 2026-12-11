@@ -37,6 +37,7 @@ fun catStyle(category: String): CatStyle = when (category) {
     "Bancos" -> CatStyle(Icons.Default.AccountBalance, Color(0xFF1E88E5))
     "Telefonía e internet" -> CatStyle(Icons.Default.Wifi, Color(0xFF8E24AA))
     "Servicios" -> CatStyle(Icons.Default.Bolt, Color(0xFFF9A825))
+    "Emergencias" -> CatStyle(Icons.Default.Warning, Color(0xFFD32F2F))
     "Salud" -> CatStyle(Icons.Default.LocalHospital, Color(0xFFE53935))
     "Trámites" -> CatStyle(Icons.Default.Badge, Color(0xFF3949AB))
     "Organismos" -> CatStyle(Icons.Default.Gavel, Color(0xFF6D4C41))

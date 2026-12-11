@@ -107,5 +107,184 @@
     "phone": "600 370 2000",
     "website": "www.registrocivil.gob.cl",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
+  },
+  {
+    "id": "chileatiende",
+    "name": "ChileAtiende (IPS)",
+    "category": "Trámites",
+    "phone": "101",
+    "phoneAlt": "+56 2 2965 4000",
+    "website": "www.chileatiende.gob.cl",
+    "hours": "Lun a Vie 8:00–18:00",
+    "notes": "Dato de ChileAtiende (dic 2026). Orienta sobre trámites y beneficios del Estado. Alt: desde el extranjero.",
+    "type": "publica"
+  },
+  {
+    "id": "sii",
+    "name": "SII (Servicio de Impuestos Internos)",
+    "category": "Trámites",
+    "phone": "2 3252 5575",
+    "website": "www.sii.cl",
+    "notes": "Dato del sitio oficial (dic 2026). Orientación telefónica.",
+    "type": "publica"
+  },
+  {
+    "id": "tgr",
+    "name": "Tesorería General de la República",
+    "category": "Trámites",
+    "phone": "600 4000 444",
+    "phoneAlt": "600 4000 4454",
+    "website": "www.tgr.cl",
+    "hours": "Lun a Vie 8:30–18:30 (confirmar)",
+    "notes": "Dato de ChileAtiende (dic 2026), pero las fichas muestran 2 números distintos: confirmar en tgr.cl/contacto.",
+    "type": "publica"
+  },
+  {
+    "id": "dt",
+    "name": "Dirección del Trabajo",
+    "category": "Organismos",
+    "phone": "600 450 4000",
+    "phoneAlt": "(2) 674 9300",
+    "website": "www.dt.gob.cl",
+    "notes": "Dato del sitio oficial (dic 2026). Centro de Atención Laboral. Alt: mesa central.",
+    "type": "publica"
+  },
+  {
+    "id": "spensiones",
+    "name": "Superintendencia de Pensiones",
+    "category": "Organismos",
+    "phone": "600 006 1013",
+    "website": "www.spensiones.cl",
+    "hours": "Lun a Vie 9:00–13:30 (atención presencial)",
+    "notes": "Dato del sitio oficial (dic 2026). Centro de llamadas.",
+    "type": "publica"
+  },
+  {
+    "id": "supersalud",
+    "name": "Superintendencia de Salud",
+    "category": "Salud",
+    "phone": "600 836 9000",
+    "website": "www.superdesalud.gob.cl",
+    "hours": "Lun a Vie 9:00–16:00",
+    "notes": "Dato del sitio oficial (dic 2026).",
+    "type": "publica"
+  },
+  {
+    "id": "salud-responde",
+    "name": "Salud Responde (Minsal)",
+    "category": "Salud",
+    "phone": "600 360 7777",
+    "website": "www.minsal.cl",
+    "hours": "24 hs, todo el año",
+    "notes": "Dato de ChileAtiende (dic 2026). Atienden profesionales de la salud. Gratuito.",
+    "type": "publica"
+  },
+  {
+    "id": "sec",
+    "name": "SEC (Superintendencia de Electricidad y Combustibles)",
+    "category": "Organismos",
+    "phone": "600 6000 732",
+    "phoneAlt": "2 2712 7000",
+    "whatsapp": "56990000236",
+    "website": "www.sec.cl",
+    "hours": "Lun a Vie 8:30–18:30",
+    "notes": "Dato de ChileAtiende (dic 2026). Un artículo de jul 2026 menciona 600 0231 360: confirmar en sec.cl. Para cortes de luz, reclamar primero a la empresa.",
+    "type": "publica"
+  },
+  {
+    "id": "subtel",
+    "name": "SUBTEL (Subsecretaría de Telecomunicaciones)",
+    "category": "Organismos",
+    "phone": "800 13 13 13",
+    "phoneAlt": "101",
+    "website": "www.subtel.gob.cl",
+    "notes": "Dato de ChileAtiende (dic 2026), pero las fichas difieren (800 13 13 13 vs 101): confirmar en subtel.gob.cl. Reclamos contra empresas de telefonía/internet.",
+    "type": "publica"
+  },
+  {
+    "id": "dpp",
+    "name": "Defensoría Penal Pública",
+    "category": "Organismos",
+    "phone": "600 587 1000",
+    "website": "www.dpp.cl",
+    "notes": "Dato de ChileAtiende (dic 2026).",
+    "type": "publica"
+  },
+  {
+    "id": "sernameg",
+    "name": "SERNAMEG – Violencia contra la mujer",
+    "category": "Organismos",
+    "phone": "1455",
+    "website": "www.sernameg.gob.cl",
+    "hours": "24 hs, todos los días",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Gratuito y confidencial; también hay chat web.",
+    "type": "publica"
+  },
+  {
+    "id": "senda",
+    "name": "SENDA – Fono Drogas",
+    "category": "Salud",
+    "phone": "1412",
+    "website": "www.senda.gob.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "type": "publica"
+  },
+  {
+    "id": "carabineros",
+    "name": "Carabineros de Chile",
+    "category": "Emergencias",
+    "phone": "133",
+    "website": "www.carabineros.cl",
+    "hours": "24 hs",
+    "notes": "Dato de ChileAtiende (dic 2026). Fono Emergencias.",
+    "type": "publica"
+  },
+  {
+    "id": "pdi",
+    "name": "PDI (Policía de Investigaciones)",
+    "category": "Emergencias",
+    "phone": "134",
+    "website": "www.pdichile.cl",
+    "hours": "24 hs",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "type": "publica"
+  },
+  {
+    "id": "bomberos",
+    "name": "Bomberos",
+    "category": "Emergencias",
+    "phone": "132",
+    "website": "www.bomberos.cl",
+    "hours": "24 hs",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "type": "publica"
+  },
+  {
+    "id": "samu",
+    "name": "SAMU – Ambulancia",
+    "category": "Emergencias",
+    "phone": "131",
+    "hours": "24 hs",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "type": "publica"
+  },
+  {
+    "id": "conaf",
+    "name": "CONAF – Incendios forestales",
+    "category": "Emergencias",
+    "phone": "130",
+    "website": "www.conaf.cl",
+    "hours": "24 hs",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "type": "publica"
+  },
+  {
+    "id": "fono139",
+    "name": "Fono Informaciones 139",
+    "category": "Emergencias",
+    "phone": "139",
+    "hours": "24 hs",
+    "notes": "Dato de ChileAtiende (dic 2026). Solo consultas informativas (policías, tribunales, carreteras); NO es para emergencias.",
+    "type": "publica"
   }
 ]

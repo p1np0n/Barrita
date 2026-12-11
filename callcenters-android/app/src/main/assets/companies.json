@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ejemplo-banco",
+    "name": "Banco Ejemplo (DATO DE PRUEBA)",
+    "category": "Bancos",
+    "phone": "0800-000-0001",
+    "whatsapp": "5491100000001",
+    "email": "atencion@bancoejemplo.invalid",
+    "website": "www.bancoejemplo.invalid",
+    "hours": "Lun a Vie 8:00–20:00",
+    "notes": "Reemplazar por datos reales verificados en el sitio oficial de cada empresa."
+  },
+  {
+    "id": "ejemplo-telco",
+    "name": "Telecom Ejemplo (DATO DE PRUEBA)",
+    "category": "Telefonía",
+    "phone": "0800-000-0002",
+    "phoneAlt": "*611",
+    "website": "www.telecomejemplo.invalid",
+    "hours": "24 hs"
+  },
+  {
+    "id": "ejemplo-luz",
+    "name": "Distribuidora Eléctrica Ejemplo (DATO DE PRUEBA)",
+    "category": "Servicios",
+    "phone": "0800-000-0003",
+    "hours": "24 hs",
+    "notes": "Reclamos por corte de suministro."
+  }
+]

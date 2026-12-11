@@ -7,6 +7,8 @@ data class Company(
     val id: String,
     val name: String,
     val category: String,
+    /** "publica" o "privada" */
+    val type: String = "privada",
     val phone: String,
     val phoneAlt: String? = null,
     val whatsapp: String? = null,

@@ -90,6 +90,19 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             )
+            Row(
+                Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf<Pair<String?, String>>(null to "Todas", "publica" to "Públicas", "privada" to "Privadas").forEach { (t, label) ->
+                    FilterChip(
+                        selected = state.type == t,
+                        onClick = { vm.setType(t) },
+                        label = { Text(label) },
+                        shape = CircleShape,
+                    )
+                }
+            }
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -133,7 +146,7 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
                                         fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     )
                                     Text(
-                                        c.category, style = MaterialTheme.typography.bodySmall,
+                                        "${c.category} · ${typeLabel(c.type)}", style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                     Text(
@@ -211,7 +224,7 @@ private fun DetailScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Spacer(Modifier.height(6.dp))
-                        AssistChip(onClick = {}, label = { Text(company.category) }, shape = CircleShape)
+                        AssistChip(onClick = {}, label = { Text("${company.category} · ${typeLabel(company.type)}") }, shape = CircleShape)
                         Spacer(Modifier.height(8.dp))
                     }
                 }
@@ -260,3 +273,5 @@ private fun ContactRow(icon: ImageVector, title: String, subtitle: String, onCli
         }
     }
 }
+
+private fun typeLabel(type: String) = if (type == "publica") "Pública" else "Privada"

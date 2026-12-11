@@ -1,108 +1,111 @@
 [
   {
-    "id": "banco-nacion",
-    "name": "Banco de la Nación Argentina",
+    "id": "banco-de-chile",
+    "name": "Banco de Chile",
     "category": "Bancos",
-    "phone": "0810-666-4444",
-    "phoneAlt": "0800-888-5465",
-    "website": "www.bna.com.ar",
-    "hours": "Lun a Vie 8:00–20:00",
-    "notes": "Dato del sitio oficial (dic 2026). Alt: Red Link, denuncia de tarjeta de débito perdida/robada."
+    "type": "privada",
+    "phone": "600 637 37 37",
+    "website": "www.bancochile.cl",
+    "hours": "Banca telefónica",
+    "notes": "Dato de fuente oficial (dic 2026)."
   },
   {
-    "id": "bbva",
-    "name": "BBVA Argentina",
+    "id": "bci",
+    "name": "BCI",
     "category": "Bancos",
-    "phone": "0800-333-0303",
-    "website": "www.bbva.com.ar",
-    "hours": "Automático 24 hs; asesores Lun a Vie 7:30–21:00",
-    "notes": "Dato del sitio oficial (dic 2026). Reclamos y quejas: 0800-999-0303 (confirmar)."
+    "type": "privada",
+    "phone": "600 692 80 00",
+    "phoneAlt": "2 2692 80 00",
+    "website": "www.bci.cl",
+    "hours": "24 hs",
+    "notes": "Dato de fuente oficial (dic 2026). Alt: desde celulares."
   },
   {
-    "id": "galicia",
-    "name": "Banco Galicia",
+    "id": "scotiabank",
+    "name": "Scotiabank Chile",
     "category": "Bancos",
-    "phone": "0800-333-0003",
-    "website": "www.galicia.ar",
-    "hours": "Lun a Vie 8:00–20:00",
+    "type": "privada",
+    "phone": "600 6700 500",
+    "phoneAlt": "(56 2) 2692 6000",
+    "website": "www.scotiabank.cl",
+    "notes": "Dato publicado por la CMF (dic 2026). Alt: mesa central."
+  },
+  {
+    "id": "itau",
+    "name": "Banco Itaú Chile",
+    "category": "Bancos",
+    "type": "privada",
+    "phone": "600 686 0888",
+    "phoneAlt": "*4828",
+    "website": "www.itau.cl",
+    "notes": "Dato publicado por la CMF (dic 2026). *4828 desde móviles."
+  },
+  {
+    "id": "santander",
+    "name": "Banco Santander Chile",
+    "category": "Bancos",
+    "type": "privada",
+    "phone": "600 320 3000",
+    "phoneAlt": "+56 2 2320 3000",
+    "website": "www.santander.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Alt: celular o extranjero."
+  },
+  {
+    "id": "banco-estado",
+    "name": "BancoEstado",
+    "category": "Bancos",
+    "type": "publica",
+    "phone": "600 200 7000",
+    "phoneAlt": "+56 2 2670 4819",
+    "website": "www.bancoestado.cl",
+    "notes": "Dato publicado por la CMF (dic 2026). Alt: desde el extranjero."
+  },
+  {
+    "id": "entel",
+    "name": "Entel",
+    "category": "Telefonía e internet",
+    "type": "privada",
+    "phone": "600 3600 103",
+    "website": "www.entel.cl",
+    "hours": "24 hs",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
   },
   {
-    "id": "personal",
-    "name": "Personal / Flow",
+    "id": "claro-cl",
+    "name": "Claro Chile",
     "category": "Telefonía e internet",
-    "phone": "0800-444-0800",
-    "phoneAlt": "*111",
-    "website": "www.personal.com.ar",
+    "type": "privada",
+    "phone": "800 171 171",
+    "phoneAlt": "103",
+    "website": "www.clarochile.cl",
     "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Flow (internet/TV): 0800-555-3569."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. 103 solo desde una línea Claro; 800 171 171 desde otro operador o fijo."
   },
   {
-    "id": "claro",
-    "name": "Claro",
-    "category": "Telefonía e internet",
-    "phone": "0800-123-0611",
-    "phoneAlt": "*611",
-    "website": "www.claro.com.ar",
-    "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Las fuentes difieren; *611 solo desde línea Claro."
-  },
-  {
-    "id": "movistar",
-    "name": "Movistar",
-    "category": "Telefonía e internet",
-    "phone": "0800-321-0611",
-    "phoneAlt": "*611",
-    "website": "www.movistar.com.ar",
-    "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Soporte técnico: 0800-222-8114."
-  },
-  {
-    "id": "telecentro",
-    "name": "Telecentro (AMBA)",
-    "category": "Telefonía e internet",
-    "phone": "0800-322-9500",
-    "whatsapp": "5491163809500",
-    "website": "www.telecentro.com.ar",
-    "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
-  },
-  {
-    "id": "edenor",
-    "name": "Edenor",
-    "category": "Servicios",
-    "phone": "0800-666-4000",
-    "phoneAlt": "0800-666-1000",
-    "website": "www.edenor.com",
-    "hours": "24 hs (cortes)",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. El número cambia según la tarifa (T1: 0800-666-1000). Ver factura."
-  },
-  {
-    "id": "edesur",
-    "name": "Edesur",
-    "category": "Servicios",
-    "phone": "0800-333-3787",
-    "website": "www.edesur.com.ar",
-    "hours": "24 hs (cortes)",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
-  },
-  {
-    "id": "enre",
-    "name": "ENRE (ente regulador eléctrico)",
+    "id": "sernac",
+    "name": "SERNAC",
     "category": "Organismos",
-    "phone": "0800-345-6000",
-    "phoneAlt": "0800-333-3000",
-    "website": "www.argentina.gob.ar/enre",
-    "hours": "Lun a Vie 9:00–17:00; 24 hs por cortes",
-    "notes": "Dato del sitio oficial (dic 2026). Para reclamos no resueltos por Edenor/Edesur."
+    "type": "publica",
+    "phone": "800 700 100",
+    "website": "www.sernac.cl",
+    "notes": "Dato de fuente oficial (dic 2026). Reclamos de consumidor. También hay teleatención por videollamada."
   },
   {
-    "id": "enacom",
-    "name": "ENACOM (ente regulador de telecomunicaciones)",
-    "category": "Organismos",
-    "phone": "0800-333-3344",
-    "website": "www.enacom.gob.ar",
-    "hours": "Lun a Vie 8:00–20:00",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Para reclamos no resueltos por telefonía/internet."
+    "id": "fonasa",
+    "name": "Fonasa",
+    "category": "Salud",
+    "type": "publica",
+    "phone": "600 360 3000",
+    "website": "www.fonasa.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
+  },
+  {
+    "id": "registro-civil",
+    "name": "Registro Civil e Identificación",
+    "category": "Trámites",
+    "type": "publica",
+    "phone": "600 370 2000",
+    "website": "www.registrocivil.gob.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
   }
 ]

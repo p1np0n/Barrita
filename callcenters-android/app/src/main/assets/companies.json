@@ -4,287 +4,505 @@
     "name": "Banco de Chile",
     "category": "Bancos",
     "type": "privada",
-    "phone": "600 637 37 37",
     "website": "www.bancochile.cl",
     "hours": "Banca telefónica",
-    "notes": "Dato de fuente oficial (dic 2026)."
+    "notes": "Dato de fuente oficial (dic 2026).",
+    "phones": [
+      {
+        "label": "Fonobank Personas",
+        "number": "600 637 37 37"
+      },
+      {
+        "label": "Desde celular",
+        "number": "+56 2 2637 3737"
+      },
+      {
+        "label": "Fonobank Empresas",
+        "number": "600 637 38 38"
+      },
+      {
+        "label": "Emergencias bancarias",
+        "number": "1212"
+      }
+    ]
   },
   {
     "id": "bci",
     "name": "BCI",
     "category": "Bancos",
     "type": "privada",
-    "phone": "600 692 80 00",
-    "phoneAlt": "2 2692 80 00",
     "website": "www.bci.cl",
     "hours": "24 hs",
-    "notes": "Dato de fuente oficial (dic 2026). Alt: desde celulares."
+    "notes": "Dato de fuente oficial (dic 2026).",
+    "phones": [
+      {
+        "label": "Bci Directo",
+        "number": "600 692 8000"
+      },
+      {
+        "label": "Desde celular",
+        "number": "+56 2 2692 8000"
+      },
+      {
+        "label": "Emergencias bancarias",
+        "number": "1212"
+      },
+      {
+        "label": "Bloqueo tarjeta de crédito (confirmar)",
+        "number": "600 682 8000"
+      }
+    ]
   },
   {
     "id": "scotiabank",
     "name": "Scotiabank Chile",
     "category": "Bancos",
     "type": "privada",
-    "phone": "600 6700 500",
-    "phoneAlt": "(56 2) 2692 6000",
     "website": "www.scotiabank.cl",
-    "notes": "Dato publicado por la CMF (dic 2026). Alt: mesa central."
+    "notes": "Dato publicado por la CMF (dic 2026).",
+    "phones": [
+      {
+        "label": "Contact Center",
+        "number": "600 6700 500"
+      },
+      {
+        "label": "Mesa central",
+        "number": "(56 2) 2692 6000"
+      }
+    ]
   },
   {
     "id": "itau",
     "name": "Banco Itaú Chile",
     "category": "Bancos",
     "type": "privada",
-    "phone": "600 686 0888",
-    "phoneAlt": "*4828",
     "website": "www.itau.cl",
-    "notes": "Dato publicado por la CMF (dic 2026). *4828 desde móviles."
+    "notes": "Dato publicado por la CMF (dic 2026). *4828 desde móviles.",
+    "phones": [
+      {
+        "label": "Desde Chile",
+        "number": "600 686 0888"
+      },
+      {
+        "label": "Desde celulares",
+        "number": "*4828"
+      },
+      {
+        "label": "Desde el extranjero",
+        "number": "+56 2 2686 0888"
+      }
+    ]
   },
   {
     "id": "santander",
     "name": "Banco Santander Chile",
     "category": "Bancos",
     "type": "privada",
-    "phone": "600 320 3000",
-    "phoneAlt": "+56 2 2320 3000",
     "website": "www.santander.cl",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Alt: celular o extranjero."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "phones": [
+      {
+        "label": "Atención (confirmar)",
+        "number": "600 320 3000"
+      },
+      {
+        "label": "Desde celular o extranjero",
+        "number": "+56 2 2320 3000"
+      }
+    ]
   },
   {
     "id": "banco-estado",
     "name": "BancoEstado",
     "category": "Bancos",
     "type": "publica",
-    "phone": "600 200 7000",
-    "phoneAlt": "+56 2 2670 4819",
     "website": "www.bancoestado.cl",
-    "notes": "Dato publicado por la CMF (dic 2026). Alt: desde el extranjero."
+    "notes": "Dato publicado por la CMF (dic 2026).",
+    "phones": [
+      {
+        "label": "Atención en Chile",
+        "number": "600 200 7000"
+      },
+      {
+        "label": "Desde el extranjero",
+        "number": "+56 2 2670 4819"
+      }
+    ]
   },
   {
     "id": "entel",
     "name": "Entel",
     "category": "Telefonía e internet",
     "type": "privada",
-    "phone": "600 3600 103",
     "website": "www.entel.cl",
     "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "phones": [
+      {
+        "label": "Consultas (fijo u otro operador)",
+        "number": "600 3600 103"
+      },
+      {
+        "label": "Consultas (desde celular Entel)",
+        "number": "103"
+      },
+      {
+        "label": "Soporte técnico móvil (cualquier operador)",
+        "number": "600 3700 104"
+      },
+      {
+        "label": "Soporte técnico (desde celular Entel)",
+        "number": "104"
+      }
+    ]
   },
   {
     "id": "claro-cl",
     "name": "Claro Chile",
     "category": "Telefonía e internet",
     "type": "privada",
-    "phone": "800 171 171",
-    "phoneAlt": "103",
     "website": "www.clarochile.cl",
     "hours": "24 hs",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. 103 solo desde una línea Claro; 800 171 171 desde otro operador o fijo."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "phones": [
+      {
+        "label": "Desde fijo u otro operador",
+        "number": "800 171 171"
+      },
+      {
+        "label": "Desde celular Claro",
+        "number": "103"
+      },
+      {
+        "label": "Reclamos desde celular Claro (confirmar)",
+        "number": "105"
+      }
+    ]
   },
   {
     "id": "sernac",
     "name": "SERNAC",
     "category": "Organismos",
     "type": "publica",
-    "phone": "800 700 100",
     "website": "www.sernac.cl",
-    "notes": "Dato de fuente oficial (dic 2026). Reclamos de consumidor. También hay teleatención por videollamada."
+    "notes": "Dato de fuente oficial (dic 2026). Reclamos de consumidor. También hay teleatención por videollamada.",
+    "phones": [
+      {
+        "label": "Atención",
+        "number": "800 700 100"
+      }
+    ]
   },
   {
     "id": "fonasa",
     "name": "Fonasa",
     "category": "Salud",
     "type": "publica",
-    "phone": "600 360 3000",
     "website": "www.fonasa.cl",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "phones": [
+      {
+        "label": "Call center",
+        "number": "600 360 3000"
+      }
+    ]
   },
   {
     "id": "registro-civil",
     "name": "Registro Civil e Identificación",
     "category": "Trámites",
     "type": "publica",
-    "phone": "600 370 2000",
     "website": "www.registrocivil.gob.cl",
-    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial."
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
+    "phones": [
+      {
+        "label": "Servicio al cliente",
+        "number": "600 370 2000"
+      }
+    ]
   },
   {
     "id": "chileatiende",
     "name": "ChileAtiende (IPS)",
     "category": "Trámites",
-    "phone": "101",
-    "phoneAlt": "+56 2 2965 4000",
     "website": "www.chileatiende.gob.cl",
     "hours": "Lun a Vie 8:00–18:00",
-    "notes": "Dato de ChileAtiende (dic 2026). Orienta sobre trámites y beneficios del Estado. Alt: desde el extranjero.",
-    "type": "publica"
+    "notes": "Dato de ChileAtiende (dic 2026). Orienta sobre trámites y beneficios del Estado.",
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Call center",
+        "number": "101"
+      },
+      {
+        "label": "Desde el extranjero",
+        "number": "+56 2 2965 4000"
+      }
+    ]
   },
   {
     "id": "sii",
     "name": "SII (Servicio de Impuestos Internos)",
     "category": "Trámites",
-    "phone": "2 3252 5575",
     "website": "www.sii.cl",
     "notes": "Dato del sitio oficial (dic 2026). Orientación telefónica.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Orientación",
+        "number": "2 3252 5575"
+      }
+    ]
   },
   {
     "id": "tgr",
     "name": "Tesorería General de la República",
     "category": "Trámites",
-    "phone": "600 4000 444",
-    "phoneAlt": "600 4000 4454",
     "website": "www.tgr.cl",
     "hours": "Lun a Vie 8:30–18:30 (confirmar)",
     "notes": "Dato de ChileAtiende (dic 2026), pero las fichas muestran 2 números distintos: confirmar en tgr.cl/contacto.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Mesa de ayuda",
+        "number": "600 4000 444"
+      },
+      {
+        "label": "Número alternativo en otras fichas",
+        "number": "600 4000 4454"
+      }
+    ]
   },
   {
     "id": "dt",
     "name": "Dirección del Trabajo",
     "category": "Organismos",
-    "phone": "600 450 4000",
-    "phoneAlt": "(2) 674 9300",
     "website": "www.dt.gob.cl",
-    "notes": "Dato del sitio oficial (dic 2026). Centro de Atención Laboral. Alt: mesa central.",
-    "type": "publica"
+    "notes": "Dato del sitio oficial (dic 2026). Centro de Atención Laboral.",
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Centro de Atención Laboral",
+        "number": "600 450 4000"
+      },
+      {
+        "label": "Mesa central",
+        "number": "(2) 674 9300"
+      }
+    ]
   },
   {
     "id": "spensiones",
     "name": "Superintendencia de Pensiones",
     "category": "Organismos",
-    "phone": "600 006 1013",
     "website": "www.spensiones.cl",
     "hours": "Lun a Vie 9:00–13:30 (atención presencial)",
     "notes": "Dato del sitio oficial (dic 2026). Centro de llamadas.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Centro de llamadas",
+        "number": "600 006 1013"
+      }
+    ]
   },
   {
     "id": "supersalud",
     "name": "Superintendencia de Salud",
     "category": "Salud",
-    "phone": "600 836 9000",
     "website": "www.superdesalud.gob.cl",
     "hours": "Lun a Vie 9:00–16:00",
     "notes": "Dato del sitio oficial (dic 2026).",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Call center",
+        "number": "600 836 9000"
+      }
+    ]
   },
   {
     "id": "salud-responde",
     "name": "Salud Responde (Minsal)",
     "category": "Salud",
-    "phone": "600 360 7777",
     "website": "www.minsal.cl",
     "hours": "24 hs, todo el año",
     "notes": "Dato de ChileAtiende (dic 2026). Atienden profesionales de la salud. Gratuito.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Salud Responde",
+        "number": "600 360 7777"
+      }
+    ]
   },
   {
     "id": "sec",
     "name": "SEC (Superintendencia de Electricidad y Combustibles)",
     "category": "Organismos",
-    "phone": "600 6000 732",
-    "phoneAlt": "2 2712 7000",
     "whatsapp": "56990000236",
     "website": "www.sec.cl",
     "hours": "Lun a Vie 8:30–18:30",
     "notes": "Dato de ChileAtiende (dic 2026). Un artículo de jul 2026 menciona 600 0231 360: confirmar en sec.cl. Para cortes de luz, reclamar primero a la empresa.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Call center",
+        "number": "600 6000 732"
+      },
+      {
+        "label": "Desde celular",
+        "number": "2 2712 7000"
+      }
+    ]
   },
   {
     "id": "subtel",
     "name": "SUBTEL (Subsecretaría de Telecomunicaciones)",
     "category": "Organismos",
-    "phone": "800 13 13 13",
-    "phoneAlt": "101",
     "website": "www.subtel.gob.cl",
     "notes": "Dato de ChileAtiende (dic 2026), pero las fichas difieren (800 13 13 13 vs 101): confirmar en subtel.gob.cl. Reclamos contra empresas de telefonía/internet.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Orientación",
+        "number": "800 13 13 13"
+      },
+      {
+        "label": "Consultas y reclamos",
+        "number": "101"
+      }
+    ]
   },
   {
     "id": "dpp",
     "name": "Defensoría Penal Pública",
     "category": "Organismos",
-    "phone": "600 587 1000",
     "website": "www.dpp.cl",
     "notes": "Dato de ChileAtiende (dic 2026).",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Atención",
+        "number": "600 587 1000"
+      }
+    ]
   },
   {
     "id": "sernameg",
     "name": "SERNAMEG – Violencia contra la mujer",
     "category": "Organismos",
-    "phone": "1455",
     "website": "www.sernameg.gob.cl",
     "hours": "24 hs, todos los días",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Gratuito y confidencial; también hay chat web.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Fono violencia contra la mujer",
+        "number": "1455"
+      }
+    ]
   },
   {
     "id": "senda",
     "name": "SENDA – Fono Drogas",
     "category": "Salud",
-    "phone": "1412",
     "website": "www.senda.gob.cl",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Fono Drogas",
+        "number": "1412"
+      }
+    ]
   },
   {
     "id": "carabineros",
     "name": "Carabineros de Chile",
     "category": "Emergencias",
-    "phone": "133",
     "website": "www.carabineros.cl",
     "hours": "24 hs",
     "notes": "Dato de ChileAtiende (dic 2026). Fono Emergencias.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Emergencias",
+        "number": "133"
+      }
+    ]
   },
   {
     "id": "pdi",
     "name": "PDI (Policía de Investigaciones)",
     "category": "Emergencias",
-    "phone": "134",
     "website": "www.pdichile.cl",
     "hours": "24 hs",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Emergencias",
+        "number": "134"
+      }
+    ]
   },
   {
     "id": "bomberos",
     "name": "Bomberos",
     "category": "Emergencias",
-    "phone": "132",
     "website": "www.bomberos.cl",
     "hours": "24 hs",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Emergencias",
+        "number": "132"
+      }
+    ]
   },
   {
     "id": "samu",
     "name": "SAMU – Ambulancia",
     "category": "Emergencias",
-    "phone": "131",
     "hours": "24 hs",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Ambulancia",
+        "number": "131"
+      }
+    ]
   },
   {
     "id": "conaf",
     "name": "CONAF – Incendios forestales",
     "category": "Emergencias",
-    "phone": "130",
     "website": "www.conaf.cl",
     "hours": "24 hs",
     "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Incendios forestales",
+        "number": "130"
+      }
+    ]
   },
   {
     "id": "fono139",
     "name": "Fono Informaciones 139",
     "category": "Emergencias",
-    "phone": "139",
     "hours": "24 hs",
     "notes": "Dato de ChileAtiende (dic 2026). Solo consultas informativas (policías, tribunales, carreteras); NO es para emergencias.",
-    "type": "publica"
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Informaciones",
+        "number": "139"
+      }
+    ]
   }
 ]

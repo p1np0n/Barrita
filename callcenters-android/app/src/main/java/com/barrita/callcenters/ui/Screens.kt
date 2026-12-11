@@ -150,7 +150,7 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                     Text(
-                                        c.phone, style = MaterialTheme.typography.bodyMedium,
+                                        c.primaryPhone + if (c.phones.size > 1) "  ·  +${c.phones.size - 1} más" else "", style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium,
                                     )
                                 }
@@ -158,7 +158,7 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
                                     Icon(Icons.Default.Favorite, "Favorito", tint = Color(0xFFE53935), modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(6.dp))
                                 }
-                                FilledTonalIconButton(onClick = { ctx.dial(c.phone) }) {
+                                FilledTonalIconButton(onClick = { ctx.dial(c.primaryPhone) }) {
                                     Icon(Icons.Default.Call, "Llamar a ${c.name}")
                                 }
                             }
@@ -182,7 +182,7 @@ private fun DetailScreen(
         containerColor = Color.Transparent,
         floatingActionButton = {
             ExtendedFloatingActionButton(
-                onClick = { ctx.dial(company.phone) },
+                onClick = { ctx.dial(company.primaryPhone) },
                 icon = { Icon(Icons.Default.Call, null) },
                 text = { Text("Llamar") },
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -197,7 +197,7 @@ private fun DetailScreen(
                 IconButton(onClick = {
                     ctx.share(buildString {
                         appendLine(company.name)
-                        appendLine("Tel: ${company.phone}")
+                        company.phones.forEach { appendLine("${it.label}: ${it.number}") }
                         company.whatsapp?.let { appendLine("WhatsApp: $it") }
                         company.email?.let { appendLine("Email: $it") }
                         company.website?.let { appendLine(it) }
@@ -229,8 +229,7 @@ private fun DetailScreen(
                     }
                 }
                 company.hours?.let { item { ContactRow(Icons.Default.Schedule, "Horario", it, null) } }
-                item { ContactRow(Icons.Default.Call, company.phone, "Teléfono") { ctx.dial(company.phone) } }
-                company.phoneAlt?.let { item { ContactRow(Icons.Default.Call, it, "Teléfono alternativo") { ctx.dial(it) } } }
+                items(company.phones) { p -> ContactRow(Icons.Default.Call, p.number, p.label) { ctx.dial(p.number) } }
                 company.whatsapp?.let { item { ContactRow(Icons.Default.Chat, it, "WhatsApp") { ctx.openWhatsApp(it) } } }
                 company.email?.let { item { ContactRow(Icons.Default.Email, it, "Email") { ctx.sendEmail(it) } } }
                 company.website?.let { item { ContactRow(Icons.Default.Language, it, "Sitio web") { ctx.openWeb(it) } } }

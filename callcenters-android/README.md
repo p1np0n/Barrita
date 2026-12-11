@@ -12,7 +12,7 @@ App Android (Kotlin + Jetpack Compose) con datos de contacto de call centers de 
 
 ## Datos
 Las 3 empresas incluidas son **de prueba** (dominios `.invalid`). Reemplazalas por datos reales
-verificados en los sitios oficiales. Campos: `id`, `name`, `category`, `phone`, `phoneAlt`,
+con los sitios oficiales. Campos: `id`, `name`, `category`, `phone`, `phoneAlt`,
 `whatsapp` (con código de país, ej. `5491122334455`), `email`, `website`, `hours`, `notes`.
 
 ## Próximos pasos posibles

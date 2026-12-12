@@ -65,7 +65,7 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Call Centers", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("DóndeLlamo", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     Text(
                         "${state.visible.size} de ${state.companies.size} contactos · sin internet",
                         style = MaterialTheme.typography.bodySmall,

@@ -674,5 +674,113 @@
         "number": "139"
       }
     ]
+  },
+  {
+    "id": "movistar-cl",
+    "name": "Movistar Chile",
+    "category": "Telefonía e internet",
+    "type": "privada",
+    "phones": [
+      {
+        "label": "Atención desde celular Movistar",
+        "number": "103",
+        "from": "celular"
+      },
+      {
+        "label": "Atención desde fijo u otro operador",
+        "number": "600 600 3000",
+        "from": "fijo"
+      },
+      {
+        "label": "Empresas (líneas corporativas)",
+        "number": "600 600 3200",
+        "from": "todos"
+      }
+    ],
+    "website": "www.movistar.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. No usar *611: según Movistar es para desactivar roaming."
+  },
+  {
+    "id": "enel",
+    "name": "Enel Distribución (Región Metropolitana)",
+    "category": "Servicios",
+    "type": "privada",
+    "phones": [
+      {
+        "label": "Fonoservicio",
+        "number": "600 696 0000",
+        "from": "todos"
+      },
+      {
+        "label": "Gratuito",
+        "number": "800 800 696",
+        "from": "todos"
+      },
+      {
+        "label": "Desde celular o fijo",
+        "number": "22 696 0000",
+        "from": "todos"
+      }
+    ],
+    "whatsapps": [
+      {
+        "number": "56994447606",
+        "label": "Reporte de emergencias (cortes de luz)"
+      }
+    ],
+    "website": "www.enel.cl",
+    "hours": "24 hs (emergencias)",
+    "notes": "Datos de prensa 2026 y comunicados de Enel: confirmar en enel.cl. Si el reclamo no se resuelve, ir a la SEC."
+  },
+  {
+    "id": "cge",
+    "name": "CGE",
+    "category": "Servicios",
+    "type": "privada",
+    "phones": [
+      {
+        "label": "Emergencias y atención (gratuito)",
+        "number": "800 800 767",
+        "from": "todos"
+      }
+    ],
+    "website": "www.cge.cl",
+    "hours": "24 hs (emergencias)",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. Si el reclamo no se resuelve, ir a la SEC."
+  },
+  {
+    "id": "ayuda-mineduc",
+    "name": "Ayuda Mineduc (Ministerio de Educación)",
+    "category": "Organismos",
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Atención ciudadana",
+        "number": "600 600 26 26",
+        "from": "fijo"
+      },
+      {
+        "label": "Desde celular o el extranjero",
+        "number": "22 353 6750",
+        "from": "celular"
+      }
+    ],
+    "website": "www.ayudamineduc.cl",
+    "notes": "Dato de fuente secundaria (dic 2026): confirmar en el sitio oficial. No es la Superintendencia de Educación (esa recibe denuncias en denuncias.supereduc.cl)."
+  },
+  {
+    "id": "fiscalia",
+    "name": "Fiscalía de Chile (Ministerio Público)",
+    "category": "Organismos",
+    "type": "publica",
+    "phones": [
+      {
+        "label": "Call center (dato de 2021, confirmar)",
+        "number": "600 333 000",
+        "from": "todos"
+      }
+    ],
+    "website": "www.fiscaliadechile.cl",
+    "notes": "Número tomado de una página del Poder Judicial de 2021: puede estar desactualizado. Emergencias: 133 (Carabineros) o 134 (PDI)."
   }
 ]

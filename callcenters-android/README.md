@@ -11,7 +11,7 @@ App Android (Kotlin + Jetpack Compose) con datos de contacto de call centers de 
 2. Ejecutar en un emulador o dispositivo (minSdk 24).
 
 ## Datos
-Incluye 29 contactos de Chile (7 empresas privadas y 22 organismos públicos: emergencias, salud, trámites, bancos) cargados en dic 2026,
+Incluye 34 contactos de Chile (10 empresas privadas y 24 organismos públicos: bancos, telefonía, luz, emergencias, salud y trámites) cargados en dic 2026,
 marcados como `publica` o `privada` en el campo `type`. Cada uno indica en `notes` si el dato es oficial o
 de fuente secundaria: verificalos con los sitios oficiales y agregá/corregí lo que haga falta. Campos: `id`, `name`, `category`, `type`, `phones`, `whatsapps`, `channels`,
 `email`, `website`, `hours`, `notes` (detalle de la estructura al final).

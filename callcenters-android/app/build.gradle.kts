@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.barrita.callcenters"
+    namespace = "cl.dondellamo"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.barrita.callcenters"
+        applicationId = "cl.dondellamo"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

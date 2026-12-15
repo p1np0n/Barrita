@@ -1,4 +1,4 @@
-package com.barrita.callcenters
+package cl.dondellamo
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,9 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.barrita.callcenters.ui.AppTheme
-import com.barrita.callcenters.ui.CompaniesViewModel
-import com.barrita.callcenters.ui.Screens
+import cl.dondellamo.ui.AppTheme
+import cl.dondellamo.ui.CompaniesViewModel
+import cl.dondellamo.ui.Screens
 
 class MainActivity : ComponentActivity() {
     private val vm: CompaniesViewModel by viewModels()

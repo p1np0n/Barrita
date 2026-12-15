@@ -1,4 +1,4 @@
-package com.barrita.callcenters.data
+package cl.dondellamo.data
 
 import kotlinx.serialization.Serializable
 

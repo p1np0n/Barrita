@@ -1,4 +1,4 @@
-package com.barrita.callcenters.ui
+package cl.dondellamo.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import com.barrita.callcenters.R
-import com.barrita.callcenters.data.Channel
+import cl.dondellamo.R
+import cl.dondellamo.data.Channel
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -175,7 +175,7 @@ private fun ListScreen(state: UiState, vm: CompaniesViewModel) {
 
 @Composable
 private fun DetailScreen(
-    company: com.barrita.callcenters.data.Company,
+    company: cl.dondellamo.data.Company,
     isFavorite: Boolean,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,

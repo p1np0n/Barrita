@@ -1,4 +1,4 @@
-package com.barrita.callcenters.ui
+package cl.dondellamo.ui
 
 import android.content.Context
 import android.content.Intent

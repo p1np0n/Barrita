@@ -1,9 +1,9 @@
-package com.barrita.callcenters.ui
+package cl.dondellamo.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import com.barrita.callcenters.data.Company
-import com.barrita.callcenters.data.CompanyRepository
+import cl.dondellamo.data.Company
+import cl.dondellamo.data.CompanyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

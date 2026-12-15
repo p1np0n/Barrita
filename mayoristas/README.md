@@ -7,7 +7,7 @@ Material para vender los accesorios TCG de OPA a tiendas de Chile.
 | `tiendas.json` | 299 tiendas en Chile (TCG, juegos de mesa, cómics, anime y hobbies) con dirección, juegos, tipo, canal sugerido, validación y contacto cuando se encontró: correo (31), Instagram (45) y WhatsApp (17). |
 | `fuentes/` | Lotes de tiendas encontradas (`lote2.tsv`), correos e Instagram/WhatsApp con su fuente (`emails.json`, `contactos.json`) y el script que los fusiona sin duplicar (`fusionar.py`). |
 | `presentacion/` | Catálogo mayorista en PDF (`Catalogo_Mayorista_OPA.pdf`) y los emails de presentación personalizados, aún sin enviar (`emails_pendientes.json`). |
-| `productos_shopify.json` | Foto de los productos activos de overpowerarmor.cl al 29-10-2026 (PVP, costo, stock, peso en kg). |
+| `productos_shopify.json` | Foto de los productos activos de overpowerarmor.cl al 29-10-2026 (costo, stock, peso en kg). Los PVP se actualizaron a diciembre 2026 (12 productos; `pvp_anterior` marca las ofertas); al 15-12-2026 la tienda web aún mostraba los precios de octubre. |
 | `generar_catalogo.py` | Genera `catalogo_mayorista.csv` con los precios para tiendas en 3 niveles. |
 | `catalogo_mayorista.csv` | Catálogo listo para abrir en Excel (separador `;`). |
 | `dashboard.html` | Fuente del dashboard publicado. Lee `tiendas.json` publicado junto a la página y guarda el estado de cada contacto en su base de datos. |

@@ -76,13 +76,22 @@ def tarjeta(nombre, corto, ficha, argumento):
 
 
 def fila(p):
-    estado = f'{p["stock"]} u.' if p["stock"] else "Preventa"
+    # Sin stock cargado ya no significa preventa: se pide consultar disponibilidad.
+    estado = f'{p["stock"]} u.' if p["stock"] else "Consultar"
     celdas = "".join(f"<td class=n>{clp(r10(p['pvp'] * (1 - m)))}</td>" for _, m, _ in NIVELES)
     sub = f"<div class=sub>{p['variantes']}</div>" if p["variantes"] else ""
-    return (f"<tr><td class=mini>{foto(p, 'thumb')}</td><td><b>{p['producto']}</b>{sub}</td>"
-            f"<td class=n>{estado}</td><td class=n>{clp(p['pvp'])}</td>{celdas}</tr>")
+    # En oferta se muestra el precio anterior tachado junto al vigente.
+    if p.get("pvp_anterior"):
+        publico = f'<s class=ant>{clp(p["pvp_anterior"])}</s> <b>{clp(p["pvp"])}</b>'
+        oferta = " <span class=oferta>Oferta</span>"
+    else:
+        publico, oferta = clp(p["pvp"]), ""
+    return (f"<tr><td class=mini>{foto(p, 'thumb')}</td><td><b>{p['producto']}</b>{oferta}{sub}</td>"
+            f"<td class=n>{estado}</td><td class=n>{publico}</td>{celdas}</tr>")
 
 
+EJEMPLO = POR_NOMBRE["Protectores Penny Sleeves - Fit 65x90 (100 u.)"]
+EJEMPLO_ORO = r10(EJEMPLO["pvp"] * (1 - NIVELES[-1][1]))
 estrellas = "".join(tarjeta(*e) for e in ESTRELLA)
 nombres_estrella = {e[0] for e in ESTRELLA}
 resto = "".join(fila(p) for p in PRODUCTOS if p["producto"] not in nombres_estrella)
@@ -137,6 +146,8 @@ th, td {{ padding:2.2mm 2mm; border-bottom:1px solid #e3e6ea; text-align:left; v
 th {{ font-size:7.5pt; text-transform:uppercase; letter-spacing:.06em; color:#5b6575; }}
 .n {{ text-align:right; white-space:nowrap; }}
 .sub {{ color:#5b6575; font-size:8.3pt; }}
+.ant {{ color:#8a94a3; font-size:8.3pt; font-weight:400; }}
+.oferta {{ display:inline-block; margin-left:1.5mm; padding:.2mm 1.8mm; border-radius:2mm; background:#fbeacb; color:#8a5a00; font-size:7pt; font-weight:700; text-transform:uppercase; letter-spacing:.06em; vertical-align:middle; }}
 .mini {{ width:16mm; }}
 .thumb {{ width:14mm; height:14mm; border-radius:2mm; background:#f4f5f7; display:flex; align-items:center; justify-content:center; overflow:hidden; }}
 .thumb img {{ max-width:100%; max-height:100%; object-fit:contain; }}
@@ -148,7 +159,7 @@ th {{ font-size:7.5pt; text-transform:uppercase; letter-spacing:.06em; color:#5b
 
 <section class="page cover">
  <div class="top">
-  <div class="kicker">Catálogo mayorista · Octubre 2026</div>
+  <div class="kicker">Catálogo mayorista · Diciembre 2026</div>
   <h1>Over Power<br>Armor <span>para tiendas</span></h1>
   <p class="lead">Accesorios para cartas coleccionables con stock en Chile. Tu tienda compra con descuento, vende a nuestro precio público sugerido y se queda con el margen.</p>
  </div>
@@ -158,7 +169,7 @@ th {{ font-size:7.5pt; text-transform:uppercase; letter-spacing:.06em; color:#5b
   <div class="paso"><b>2. Haz el pedido</b>En overpowerarmor.cl con tu cuenta de empresa y el código de tu nivel, o por transferencia.</div>
   <div class="paso"><b>3. Recibe en tu local</b>Despacho desde Maipú a todo Chile, o retiro coordinado en Santiago.</div>
  </div>
- <div class="pie"><span><b>overpowerarmor.cl</b> · Maipú, Santiago</span><span>Precios en CLP con IVA · vigentes al 29-10-2026</span></div>
+ <div class="pie"><span><b>overpowerarmor.cl</b> · Maipú, Santiago</span><span>Precios en CLP con IVA · vigentes en diciembre 2026</span></div>
 </section>
 
 <section class="page">
@@ -173,8 +184,8 @@ th {{ font-size:7.5pt; text-transform:uppercase; letter-spacing:.06em; color:#5b
  <p class="bajada">Productos disponibles para tiendas. Los packs y kits son exclusivos de nuestra tienda web.</p>
  <table>{cab}{resto}</table>
  <div class="notas">
-  <div><b>Cómo se calcula tu margen</b>Precio tienda = precio público × (1 − margen del nivel). Ejemplo: Penny Sleeves Fit a $2.690 público queda en $1.880 en nivel Oro; ganas $810 por pack.</div>
-  <div><b>Contacto</b>overpowerarmor.cl · irsolucioneschile@gmail.com<br>Stock sujeto a disponibilidad; las preventas se despachan al llegar.</div>
+  <div><b>Cómo se calcula tu margen</b>Precio tienda = precio público × (1 − margen del nivel). Ejemplo: Penny Sleeves Fit a {clp(EJEMPLO['pvp'])} público queda en {clp(EJEMPLO_ORO)} en nivel Oro; ganas {clp(EJEMPLO['pvp'] - EJEMPLO_ORO)} por pack.</div>
+  <div><b>Contacto</b>overpowerarmor.cl · irsolucioneschile@gmail.com<br>Stock sujeto a disponibilidad.</div>
  </div>
  <div class="folio"><span>Over Power Armor · Catálogo mayorista</span><span>3</span></div>
 </section>

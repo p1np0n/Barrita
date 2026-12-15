@@ -2,7 +2,7 @@
  {
   "producto": "Protectores Penny Sleeves - Fit 65x90 (100 u.)",
   "tipo": "Protectores",
-  "pvp": 2690,
+  "pvp": 2980,
   "costo": 1100,
   "stock": 50,
   "peso_kg": 0.2,
@@ -13,7 +13,7 @@
  {
   "producto": "Protectores Penny Sleeves - Perfect Fit 64x89 (100 u.)",
   "tipo": "Protectores",
-  "pvp": 2690,
+  "pvp": 2980,
   "costo": 1100,
   "stock": 50,
   "peso_kg": 0.2,
@@ -24,7 +24,7 @@
  {
   "producto": "Protectores Penny Sleeves - OverSleeves 69x94 (100 u.)",
   "tipo": "Protectores",
-  "pvp": 2690,
+  "pvp": 2980,
   "costo": 1100,
   "stock": 50,
   "peso_kg": 0.2,
@@ -35,7 +35,7 @@
  {
   "producto": "Protectores para Cartas Regular Fit 65x90 mm",
   "tipo": "Protectores",
-  "pvp": 2690,
+  "pvp": 2980,
   "costo": null,
   "stock": 30,
   "peso_kg": null,
@@ -46,7 +46,7 @@
  {
   "producto": "Protector Over Sleeve Rugosos 69x94",
   "tipo": "Protectores",
-  "pvp": 4490,
+  "pvp": 3940,
   "costo": 1500,
   "stock": 100,
   "peso_kg": 0.2,
@@ -68,7 +68,7 @@
  {
   "producto": "Mini Snap - Protector acrílico a presión",
   "tipo": "Protectores",
-  "pvp": 1200,
+  "pvp": 960,
   "costo": null,
   "stock": 80,
   "peso_kg": 0.1,
@@ -90,7 +90,7 @@
  {
   "producto": "Grading Case Nuevo Vacío",
   "tipo": "Protectores",
-  "pvp": 3000,
+  "pvp": 2240,
   "costo": null,
   "stock": 100,
   "peso_kg": 0.2,
@@ -101,7 +101,7 @@
  {
   "producto": "Base Negra Holder",
   "tipo": "Protectores",
-  "pvp": 1290,
+  "pvp": 880,
   "costo": null,
   "stock": 100,
   "peso_kg": 0.1,
@@ -145,7 +145,8 @@
  {
   "producto": "20 Hojas para Cartas de Entrada Lateral",
   "tipo": "Archivadores",
-  "pvp": 6500,
+  "pvp": 4500,
+  "pvp_anterior": 6500,
   "costo": 1000,
   "stock": 100,
   "peso_kg": 0.5,
@@ -231,7 +232,7 @@
   "exclusivo_web": false
  },
  {
-  "producto": "Caja de Almacenamiento Armable 3200+ (preventa)",
+  "producto": "Caja de Almacenamiento Armable 3200+",
   "tipo": "Almacenamiento",
   "pvp": 9900,
   "costo": null,
@@ -242,9 +243,10 @@
   "exclusivo_web": false
  },
  {
-  "producto": "Carpeta Almacenamiento 360 Espacios con Elástico (preventa)",
+  "producto": "Carpeta Almacenamiento 360 Espacios con Elástico",
   "tipo": "Archivadores",
-  "pvp": 8990,
+  "pvp": 7460,
+  "pvp_anterior": 8990,
   "costo": null,
   "stock": 0,
   "peso_kg": null,

@@ -691,4 +691,12 @@ class App(tk.Tk):
 
 
 if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1].startswith("--selftest"):
+        from selftest import run_selftest
+
+        _log_path = sys.argv[1].split("=", 1)[1] if "=" in sys.argv[1] else None
+        sys.exit(run_selftest(_log_path))
+
     App().mainloop()

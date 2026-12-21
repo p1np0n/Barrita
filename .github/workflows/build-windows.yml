@@ -1,0 +1,99 @@
+name: Build Windows installer
+
+# Compila el .exe con PyInstaller y el instalador (Setup.exe) con Inno Setup en
+# un servidor Windows de GitHub, los prueba, y si se empuja un tag "v*" los
+# publica en la sección Releases del repo.
+#
+# Para publicar una versión:   git tag v1.0.0 && git push origin v1.0.0
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Calcular versión
+        id: ver
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.0.0-dev.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compilar EtiquetasML.exe (PyInstaller)
+        run: >
+          pyinstaller --onefile --windowed --name EtiquetasML
+          --collect-data escpos
+          --hidden-import=win32print --hidden-import=win32timezone
+          --hidden-import=usb.backend.libusb1 --hidden-import=usb.backend.libusb0
+          app.py
+
+      - name: Probar el .exe
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\EtiquetasML.exe -ArgumentList "--selftest=$PWD\selftest-exe.log" -Wait -PassThru
+          if (Test-Path selftest-exe.log) { Get-Content selftest-exe.log }
+          if ($p.ExitCode -ne 0) { throw "El autotest del .exe falló (código $($p.ExitCode))" }
+
+      - name: Instalar Inno Setup si hace falta
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw "No se encontró ISCC.exe" }
+
+      - name: Compilar el instalador (Inno Setup)
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\EtiquetasML.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC falló" }
+
+      - name: Probar instalar, abrir y desinstalar
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\EtiquetasML-Setup-*.exe | Select-Object -First 1
+          $dir = "$env:RUNNER_TEMP\EtiquetasML-test"
+          Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/CURRENTUSER","/DIR=$dir" -Wait
+          if (-not (Test-Path "$dir\EtiquetasML.exe")) { throw "El instalador no copió EtiquetasML.exe" }
+          $p = Start-Process -FilePath "$dir\EtiquetasML.exe" -ArgumentList "--selftest=$env:RUNNER_TEMP\selftest-installed.log" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\selftest-installed.log"
+          if ($p.ExitCode -ne 0) { throw "El autotest de la app instalada falló" }
+          Start-Process -FilePath "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep -Seconds 2
+          if (Test-Path "$dir\EtiquetasML.exe") { throw "El desinstalador no borró la app" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EtiquetasML-windows
+          path: |
+            dist/EtiquetasML-Setup-*.exe
+            dist/EtiquetasML.exe
+
+      - name: Publicar release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/EtiquetasML-Setup-*.exe
+            dist/EtiquetasML.exe
+          generate_release_notes: true

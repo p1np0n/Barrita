@@ -93,41 +93,70 @@ pueden hablar directo por USB. Para eso:
   **"Dispositivo Linux"** y esa ruta (puede que necesites agregarte al grupo
   `lp`: `sudo usermod -aG lp $USER`, y reiniciar sesión).
 
-## Convertirla en un .exe (opcional, para no depender de tener Python instalado)
+## Instalar en Windows (sin Python)
 
-Esto hay que correrlo en Windows (PyInstaller arma el ejecutable para el sistema
-operativo donde se ejecuta, no se puede generar un .exe de Windows desde Linux/Mac).
+La forma más simple: bajá el instalador de la sección
+[Releases](https://github.com/p1np0n/Barrita/releases) del repo:
+
+- **`EtiquetasML-Setup-x.y.z.exe`**: instalador. Doble clic, "Siguiente", y queda
+  con acceso directo en el menú Inicio (y en el escritorio si lo tildás) y su
+  desinstalador en "Aplicaciones". Se instala solo para tu usuario, sin pedir
+  permisos de administrador.
+- **`EtiquetasML.exe`**: versión portable, un solo archivo que corre sin instalar.
+
+Windows puede mostrar el aviso azul de SmartScreen ("Windows protegió su PC")
+porque el programa no está firmado digitalmente (la firma cuesta plata y no la
+tenemos). Tocá **"Más información" → "Ejecutar de todas formas"**. El código
+fuente completo está en este repo, y el instalador lo compila GitHub
+automáticamente (ver `.github/workflows/build-windows.yml`), no una persona.
+
+El instalador **no** incluye drivers: si tu impresora necesita el modo "USB
+directo", seguí usando Zadig como se explica arriba.
+
+### Cómo se publica una versión nueva (para quien mantiene el repo)
 
 ```bash
-pip install pyinstaller
-pyinstaller --onefile --windowed --name EtiquetasML app.py
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
-El ejecutable queda en `dist/EtiquetasML.exe` -- es ese único archivo el que hay
-que compartir, no toda la carpeta `dist/`.
+GitHub compila el `.exe` y el instalador en un servidor Windows, **los prueba**
+(abre el `.exe`, instala, ejecuta la app instalada y desinstala) y recién ahí los
+adjunta al Release. En cada push y pull request corre lo mismo sin publicar, y
+los archivos quedan descargables unos días en la pestaña Actions.
 
-Si querés un ícono propio, agregá `--icon=mi_icono.ico` al comando (tiene que ser
-un `.ico`, no `.png`).
+### Armar el .exe a mano (opcional)
 
-### Si el .exe no abre o tira error de módulo faltante
-
-`python-escpos` importa `pywin32` (`win32print`) y `pyusb` (`usb.core`) de forma
-perezosa (recién cuando se usan, no al arrancar), y a veces PyInstaller no los
-detecta solo. Si el ejecutable no abre, o se cierra solo al tocar "Probar
-conexión"/"Imprimir", corré en cambio:
+Hay que hacerlo en Windows (PyInstaller genera el ejecutable para el sistema
+donde corre):
 
 ```bash
-pyinstaller --onefile --windowed --name EtiquetasML ^
+pip install -r requirements.txt pyinstaller
+pyinstaller --onefile --windowed --name EtiquetasML --collect-data escpos ^
   --hidden-import=win32print --hidden-import=win32timezone ^
   --hidden-import=usb.backend.libusb1 --hidden-import=usb.backend.libusb0 ^
   app.py
 ```
 
-(el `^` es el separador de línea de `cmd`; si usás PowerShell cambialo por
-`` ` ``, o escribí todo en una sola línea).
+(el `^` es el salto de línea de `cmd`; en PowerShell usá `` ` ``, o escribilo todo
+en una sola línea). El resultado queda en `dist\EtiquetasML.exe`.
 
-Para ver el error real si el .exe se cierra sin avisar nada, sacale el
-`--windowed` una vez (así corre con consola) y mirá qué traceback tira.
+**`--collect-data escpos` es obligatorio**: `python-escpos` lee un archivo de datos
+(`capabilities.json`) y sin ese flag el `.exe` se rompe al abrir una impresora.
+
+Para comprobar que quedó bien armado:
+
+```bash
+dist\EtiquetasML.exe --selftest=resultado.txt
+```
+
+Crea `resultado.txt` con el detalle de cada chequeo y termina con "TODO OK" si
+anda. Si falla, el mismo archivo trae el error exacto. (Si el `.exe` se cierra
+sin avisar, sacale `--windowed` una vez para ver el error en consola.)
+
+Para armar también el instalador a mano: instalá
+[Inno Setup 6](https://jrsoftware.org/isdl.php) y corré
+`ISCC /DMyAppVersion=1.0.0 installer\EtiquetasML.iss` (queda en `dist\`).
 
 ## Estructura del proyecto
 
@@ -137,6 +166,9 @@ label_render.py       # arma el texto de la etiqueta en ESC/POS (wrap de la desc
 tspl_backend.py        # genera comandos TSPL (impresoras de etiquetas genéricas/TSC)
 printer_backend.py      # conexión con la impresora (python-escpos / TSPL crudo)
 app.py                   # interfaz gráfica (Tkinter)
+selftest.py               # autotest del programa empaquetado (--selftest)
+installer/EtiquetasML.iss  # script del instalador de Windows (Inno Setup)
+.github/workflows/build-windows.yml  # compila y prueba el .exe y el instalador
 ```
 
 ## Licencia

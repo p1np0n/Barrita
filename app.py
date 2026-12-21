@@ -20,7 +20,7 @@ import platform
 import queue
 import threading
 import tkinter as tk
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from typing import Optional
 
@@ -54,6 +54,8 @@ BACKEND_LABELS = {
     "file": "Dispositivo Linux (/dev/usb/lp0)",
     "dummy": "Prueba: guardar en archivo .bin (sin imprimir)",
 }
+
+COPIES_FROM_TABLE = "Según la tabla"
 
 LANG_LABELS = {
     "tspl": "TSPL (etiquetas con gap, TSC y clones genéricos)",
@@ -100,8 +102,14 @@ class App(tk.Tk):
 
         hint = ttk.Label(
             self,
-            text="Doble clic sobre la cantidad para corregirla antes de imprimir.",
+            text=(
+                "Doble clic sobre la cantidad para corregirla. Para reimprimir solo 1 o 2 etiquetas "
+                "(por ejemplo una que salió borrosa): seleccioná la fila, elegí las copias abajo y tocá "
+                "\"Imprimir seleccionadas\"."
+            ),
             foreground="#666",
+            wraplength=960,
+            justify="left",
         )
         hint.pack(anchor="w", padx=8)
 
@@ -209,9 +217,17 @@ class App(tk.Tk):
         actions = ttk.Frame(self, padding=8)
         actions.pack(fill="x")
         ttk.Button(actions, text="Probar conexión", command=self.on_test_connection).pack(side="left")
-        ttk.Button(
-            actions, text="Imprimir prueba de texto (sin código de barras)", command=self.on_print_test
-        ).pack(side="left", padx=6)
+        ttk.Button(actions, text="Imprimir etiqueta de prueba", command=self.on_print_test).pack(
+            side="left", padx=6
+        )
+        ttk.Label(actions, text="Copias de las seleccionadas:").pack(side="left", padx=(12, 4))
+        self.copies_var = tk.StringVar(value=COPIES_FROM_TABLE)
+        ttk.Combobox(
+            actions,
+            textvariable=self.copies_var,
+            values=[COPIES_FROM_TABLE, "1", "2", "3", "4", "5"],
+            width=13,
+        ).pack(side="left")
         ttk.Button(actions, text="Imprimir seleccionadas", command=self.on_print_selected).pack(
             side="left", padx=6
         )
@@ -447,7 +463,31 @@ class App(tk.Tk):
         if not idxs:
             messagebox.showinfo("Nada seleccionado", "Seleccioná al menos una fila de la tabla.")
             return
-        self._print_groups([self.groups[i] for i in idxs])
+        try:
+            copies = self._parse_copies()
+        except PrinterSetupError as exc:
+            messagebox.showerror("Copias inválidas", str(exc))
+            return
+        selected = [self.groups[i] for i in idxs]
+        if copies is not None:
+            # copias nuevas con la cantidad pedida: la tabla no se modifica
+            selected = [replace(g, quantity=copies) for g in selected]
+            self._log(f"Reimprimiendo {copies} copia(s) de cada fila seleccionada (la tabla no cambia).")
+        self._print_groups(selected)
+
+    def _parse_copies(self) -> Optional[int]:
+        raw = self.copies_var.get().strip()
+        if not raw or raw == COPIES_FROM_TABLE:
+            return None
+        try:
+            n = int(raw)
+        except ValueError:
+            raise PrinterSetupError(
+                f"Las copias '{raw}' no son un número. Elegí \"{COPIES_FROM_TABLE}\" o un número (1, 2, 3...)."
+            )
+        if n < 1:
+            raise PrinterSetupError("Las copias tienen que ser 1 o más.")
+        return n
 
     def on_print_all(self):
         if not self.groups:

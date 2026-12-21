@@ -66,6 +66,14 @@ python app.py
 5. **Imprimir todo** (o seleccioná filas puntuales y **Imprimir
    seleccionadas**).
 
+   **Reimprimir solo 1 o 2 etiquetas** (por ejemplo, una que salió borrosa):
+   seleccioná la fila, elegí en **"Copias de las seleccionadas"** el número
+   que querés (1, 2, 3... o escribí otro) y tocá **Imprimir seleccionadas**.
+   Con "Según la tabla" imprime la cantidad completa de la fila. La cantidad
+   de la tabla no se modifica, así que después podés seguir con el lote.
+   Con 2 columnas, si pedís 1 sola copia sale en la columna izquierda y la
+   derecha queda en blanco.
+
 ### Probar sin tener la impresora a mano
 
 Elegí la conexión **"Prueba: guardar en archivo .bin"**. La app arma todo el
